@@ -1,0 +1,95 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reakto</title>
+
+  <!-- Omogućuje responzivni prikaz na mobilnim uređajima -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="icon" type="image/svg+xml" href="./srcs/r-placeholder.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./srcs/r-placeholder.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./srcs/r-placeholder.png">
+  </head>
+
+<body>
+
+<!-- Glavni layout kontejner (mobilni prikaz: kolona, desktop: red) -->
+<div class="flex flex-col h-screen md:flex-row">
+
+  <!-- Lijeva sekcija: vizualni sadržaj i prostor za sistemske poruke -->
+  <div class="absolute flex flex-col items-center justify-center w-screen h-1/4 md:flex md:flex-col md:items-center md:justify-center md:static md:w-1/2 md:h-screen">
+
+    <!-- Placeholder vizual -->
+    <div class="items-center justify-center w-2/3 md:items-center md:justify-content md:w-7/8 md:h-auto">
+        <img src="srcs/placeholder.png" class="items-center justify-center md:items-center md:justify-content">
+    </div>
+
+    <!-- Kontejner za poruke (npr. greške ili status sustava) -->
+    <div id="messageBox"
+         class="hidden md:flex md:flex-col md:items-center md:justify-center md:w-1/2 md:auto">
+    </div>
+
+  </div>
+
+  <!-- Desna sekcija: kontrola autentifikacije (login / registracija) -->
+  <div class="flex flex-col items-center justify-center flex-1 px-4 md:w-1/2 md:h-screen">
+
+    <!-- Gumbi za prebacivanje između login i registracijske forme -->
+    <div class="mb-4 space-x-2">
+      <button onclick="showLogin()" class="bg-blue-500 text-white px-4 py-2 rounded">Login</button>
+      <button onclick="showRegister()" class="bg-green-500 text-white px-4 py-2 rounded">Register</button>
+    </div>
+
+    <!-- Login forma -->
+    <form id="loginForm" method="post" action="phpHandler.php" class="flex flex-col items-center justify-center space-y-2">
+
+      <label>
+        <input type="text" name="username" placeholder="Username" class="p-2 border rounded w-64">
+      </label>
+
+      <label>
+        <input type="password" name="password" placeholder="Password" class="p-2 border rounded w-64">
+      </label>
+
+      <input type="submit" name="LogInButton" value="Log In" class="bg-blue-600 text-white px-4 py-2 rounded">
+
+    </form>
+
+    <!-- Registracijska forma -->
+    <form id="registerForm" method="post" action="phpHandler.php" class="flex flex-col items-center justify-center space-y-2 hidden">
+
+      <label>
+        <input type="text" name="username" placeholder="Username" class="p-2 border rounded w-64">
+      </label>
+
+      <label>
+        <input type="email" name="email" placeholder="Email" class="p-2 border rounded w-64">
+      </label>
+
+      <label>
+        <input type="password" name="password" placeholder="Password" class="p-2 border rounded w-64">
+      </label>
+
+      <label>
+        <input type="password" name="passwordRepeat" placeholder="Repeat Password" class="p-2 border rounded w-64">
+      </label>
+
+      <input type="submit" name="RegisterButton" value="Register" class="bg-green-600 text-white px-4 py-2 rounded">
+
+    </form>
+
+    <!-- Dinamički prikaz poruka (npr. validacijske greške) -->
+    <div id="message"></div>
+
+  </div>
+
+</div>
+
+<!-- JavaScript logika za upravljanje formama -->
+<script src="functions.js"></script>
+
+</body>
+</html>
